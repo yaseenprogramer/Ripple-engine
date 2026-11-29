@@ -1,45 +1,156 @@
-/* ==========================================================================
-   RippleEngine — Clean Apple-Style Dark Glassmorphism & Hover Reactions
-   Edit the :root variables below to customize colors, blur, and glow anytime!
-   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
-:root {
-    --bg-base: #060913;
-    --glass-bg: rgba(15, 23, 42, 0.62);
-    --glass-bg-hover: rgba(25, 37, 64, 0.82);
-    --glass-border: rgba(255, 255, 255, 0.10);
-    --glass-border-hover: rgba(56, 189, 248, 0.55);
-    --blur-strength: 18px;
-
-    --accent-cyan: #38bdf8;
-    --accent-indigo: #818cf8;
-    --accent-red: #f87171;
-    --accent-amber: #fbbf24;
-    --accent-green: #34d399;
-
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
-    --radius: 16px;
+/* Global App Background */
+.stApp {
+    background: linear-gradient(135deg, #16182c 0%, #1e203a 55%, #2b1d38 100%);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #f8fafc;
 }
 
-/* ---------- Clean Ambient Background ---------- */
-[data-testid="stAppViewContainer"] {
-    background: radial-gradient(circle at 12% 10%, rgba(56, 189, 248, 0.12), transparent 38%),
-                radial-gradient(circle at 88% 15%, rgba(129, 140, 248, 0.12), transparent 38%),
-                linear-gradient(160deg, #050811 0%, #0b1222 55%, #0e172a 100%);
-    background-attachment: fixed;
-    color: var(--text-main);
+/* Sidebar Styling */
+section[data-testid="stSidebar"] {
+    background: #121324 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-[data-testid="stHeader"] {
-    background: transparent !important;
+section[data-testid="stSidebar"] * {
+    color: #e2e8f0 !important;
 }
 
-/* ---------- Smooth Entrance Animation ---------- */
-@keyframes fadeSlideUp {
+/* Sunset Gradient Hero Banner */
+.hero-banner {
+    background: linear-gradient(120deg, #ff7e5f 0%, #feb47b 35%, #d65db1 75%, #845ec2 100%);
+    border-radius: 20px;
+    padding: 28px 32px;
+    color: #ffffff;
+    box-shadow: 0 15px 35px rgba(214, 93, 177, 0.25);
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInDown 0.7s ease-out;
+}
+
+.hero-banner h1 {
+    font-size: 2.1rem;
+    font-weight: 800;
+    margin: 0 0 8px 0;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.hero-banner p {
+    font-size: 1.02rem;
+    margin: 0;
+    opacity: 0.95;
+    font-weight: 500;
+}
+
+/* Quote Ticker Ribbon */
+.quote-ribbon {
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(12px);
+    border-left: 4px solid #ff7e5f;
+    border-radius: 12px;
+    padding: 14px 20px;
+    margin-bottom: 22px;
+    font-style: italic;
+    color: #ffd6cc;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Glassmorphism Metric & Info Cards */
+.glass-card {
+    background: rgba(34, 37, 66, 0.72);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 16px;
+    transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(255, 126, 95, 0.18);
+    border-color: rgba(255, 126, 95, 0.5);
+}
+
+/* Sunset Gradient Mini Cards (Top Row Style) */
+.sunset-card {
+    background: linear-gradient(135deg, rgba(255, 126, 95, 0.88) 0%, rgba(196, 86, 152, 0.88) 100%);
+    border-radius: 18px;
+    padding: 20px;
+    color: #ffffff;
+    box-shadow: 0 10px 25px rgba(196, 86, 152, 0.25);
+    transition: transform 0.25s ease;
+    height: 100%;
+}
+
+.sunset-card:hover {
+    transform: translateY(-4px) scale(1.01);
+}
+
+.sunset-card h3 {
+    margin: 0 0 6px 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
+.sunset-card .big-num {
+    font-size: 1.85rem;
+    font-weight: 800;
+    margin: 6px 0;
+}
+
+/* Status Badges */
+.badge-high {
+    background: rgba(239, 68, 68, 0.22);
+    color: #fca5a5;
+    border: 1px solid #ef4444;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.badge-warn {
+    background: rgba(245, 158, 11, 0.22);
+    color: #fcd34d;
+    border: 1px solid #f59e0b;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.badge-safe {
+    background: rgba(16, 185, 129, 0.22);
+    color: #6ee7b7;
+    border: 1px solid #10b981;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+/* Chain Connection Box */
+.dot-connector {
+    background: rgba(18, 19, 36, 0.85);
+    border: 1px dashed rgba(255, 180, 123, 0.5);
+    border-radius: 14px;
+    padding: 16px;
+    margin: 12px 0;
+}
+
+/* Animations */
+@keyframes fadeInDown {
     from {
         opacity: 0;
-        transform: translateY(12px);
+        transform: translateY(-14px);
     }
     to {
         opacity: 1;
@@ -47,179 +158,12 @@
     }
 }
 
-@keyframes pulseDot {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.6); }
-    50% { box-shadow: 0 0 0 7px rgba(56, 189, 248, 0); }
+@keyframes pulseGlow {
+    0% { box-shadow: 0 0 0 0 rgba(255, 126, 95, 0.5); }
+    70% { box-shadow: 0 0 0 12px rgba(255, 126, 95, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 126, 95, 0); }
 }
 
-/* ---------- Hero Header ---------- */
-.hero-box {
-    background: var(--glass-bg);
-    backdrop-filter: blur(var(--blur-strength));
-    -webkit-backdrop-filter: blur(var(--blur-strength));
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius);
-    padding: 1.4rem 1.8rem;
-    margin-bottom: 1rem;
-    animation: fadeSlideUp 0.45s ease-out;
-    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.hero-box:hover {
-    transform: translateY(-2px);
-    border-color: var(--glass-border-hover);
-    box-shadow: 0 12px 30px rgba(56, 189, 248, 0.12);
-}
-
-.hero-title {
-    font-size: 2.1rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    margin: 0;
-    background: linear-gradient(90deg, #ffffff, var(--accent-cyan), var(--accent-indigo));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-}
-
-.hero-sub {
-    color: var(--text-muted);
-    font-size: 1rem;
-    margin: 0.4rem 0 0 0;
-}
-
-/* ---------- Compact Live Radar Pills ---------- */
-.radar-pill {
-    background: var(--glass-bg);
-    backdrop-filter: blur(var(--blur-strength));
-    -webkit-backdrop-filter: blur(var(--blur-strength));
-    border: 1px solid var(--glass-border);
-    border-radius: 14px;
-    padding: 0.9rem 1.1rem;
-    animation: fadeSlideUp 0.5s ease-out;
-    transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
-                background 0.24s ease,
-                border-color 0.24s ease,
-                box-shadow 0.24s ease;
-}
-
-.radar-pill:hover {
-    transform: translateY(-4px) scale(1.01);
-    background: var(--glass-bg-hover);
-    border-color: var(--glass-border-hover);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), 0 0 16px rgba(56, 189, 248, 0.16);
-}
-
-.pill-tag {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    padding: 0.2rem 0.6rem;
-    border-radius: 999px;
-    margin-bottom: 0.45rem;
-}
-
-.badge-high {
-    background: rgba(248, 113, 113, 0.16);
-    color: var(--accent-red);
-    border: 1px solid rgba(248, 113, 113, 0.4);
-}
-
-.badge-moderate {
-    background: rgba(251, 191, 36, 0.16);
-    color: var(--accent-amber);
-    border: 1px solid rgba(251, 191, 36, 0.4);
-}
-
-.badge-low {
-    background: rgba(52, 211, 153, 0.16);
-    color: var(--accent-green);
-    border: 1px solid rgba(52, 211, 153, 0.4);
-}
-
-.live-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: currentColor;
-    animation: pulseDot 2s infinite;
-}
-
-/* ---------- Domino Chain Cards (Step 1 -> Step 2 -> Step 3) ---------- */
-.domino-card {
-    background: var(--glass-bg);
-    backdrop-filter: blur(var(--blur-strength));
-    -webkit-backdrop-filter: blur(var(--blur-strength));
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius);
-    padding: 1rem 1.15rem;
-    min-height: 118px;
-    transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
-}
-
-.domino-card:hover {
-    transform: translateY(-4px);
-    border-color: var(--glass-border-hover);
-    box-shadow: 0 10px 26px rgba(56, 189, 248, 0.14);
-}
-
-.domino-step {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--accent-cyan);
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 0.3rem;
-}
-
-/* ---------- Street-Level Alert & Action Rows ---------- */
-.glass-alert {
-    background: rgba(248, 113, 113, 0.08);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(248, 113, 113, 0.25);
-    border-left: 4px solid var(--accent-red);
-    border-radius: 12px;
-    padding: 0.8rem 1rem;
-    margin-bottom: 0.6rem;
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-
-.glass-alert:hover {
-    transform: translateX(5px);
-    box-shadow: 0 6px 18px rgba(248, 113, 113, 0.15);
-}
-
-.glass-action {
-    background: rgba(52, 211, 153, 0.08);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(52, 211, 153, 0.25);
-    border-left: 4px solid var(--accent-green);
-    border-radius: 12px;
-    padding: 0.8rem 1rem;
-    margin-bottom: 0.6rem;
-    transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-
-.glass-action:hover {
-    transform: translateX(5px);
-    box-shadow: 0 6px 18px rgba(52, 211, 153, 0.15);
-}
-
-/* ---------- Plotly Chart Glass Wrapper ---------- */
-[data-testid="stPlotlyChart"] {
-    background: var(--glass-bg);
-    backdrop-filter: blur(var(--blur-strength));
-    -webkit-backdrop-filter: blur(var(--blur-strength));
-    border: 1px solid var(--glass-border);
-    border-radius: var(--radius);
-    padding: 0.5rem;
-    transition: border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-[data-testid="stPlotlyChart"]:hover {
-    border-color: var(--glass-border-hover);
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+.pulse-alert {
+    animation: pulseGlow 2s infinite;
 }
